@@ -1,0 +1,77 @@
+== Changelog ==
+
+= 1.1.12 =
+* Live WooCommerce order sync (create/update/status/refund) to PickyPal.
+* Soft disconnect keeps remote catalog/orders/settings; uninstall can purge via saved token.
+* Merged latest WordPress.org compliance updates from dev (admin CSS, storefront proxy).
+* Documented order/customer data sharing in External Services and Connect consent modal.
+* Coalesced order webhooks into one non-blocking request per order to avoid checkout delay.
+* Corrected disconnect documentation to describe soft disconnect vs uninstall purge.
+* Set production API host to the documented Cloud Run URL (pickypal-backend-sg-…run.app).
+* Documented store-phone fallback to first admin billing_phone in External Services and Connect consent.
+
+= 1.1.11 =
+* Shop profile sync now mirrors product sync: on change → webhook, no debounce/skip logic.
+
+= 1.1.10 =
+* Fixed shop profile sync: multi-field saves and quick re-saves were blocked by a 120s debounce.
+* Shop snapshot now pushes once per Save (full payload) via shutdown hook instead of delayed cron.
+
+= 1.1.9 =
+* Added Store Phone field under WooCommerce → Settings → General (core Woo has no phone setting).
+* Shop snapshot now syncs store phone into PickyPal ShopifyShop.phone.
+
+= 1.1.8 =
+* Sync WooCommerce shop profile (currency, locale, address, money format, etc.) to PickyPal when store settings change.
+* Debounced shop snapshot webhook (pickypal_shop_snapshot) to avoid duplicate updates.
+
+= 1.1.7 =
+* WordPress.org review fix: REST proxy endpoints require Connect opt-in and API key before any backend request (including shop domain).
+* WordPress.org review fix: updated Author URI to https://www.pickypal.co (live site).
+* Hardened manual sync, full product sync, and storefront widget load against pre-Connect outbound calls.
+
+= 1.1.6 =
+* WordPress.org review fix: clear API key to empty string on disconnect instead of regenerating it.
+* WordPress.org review fix: updated Plugin URI to live URL (https://www.pickypal.co/woocommerce-pickypal).
+* WordPress.org review fix: added == External Services == section to readme documenting all outbound calls.
+* Added explicit opt-in guard in delete_single_product() for defense-in-depth.
+* Cached get_terms_status() with a 24-hour transient to avoid repeated backend calls on admin page load.
+* Documented consent IP storage in readme Privacy section.
+
+= 1.1.5 =
+* WordPress.org review: no remote API calls before merchant Connect (local opt-in gate).
+* Generate API key only on Connect, not on activation.
+* Enqueue frontend/widget CSS via wp_enqueue_style (removed inline style tag).
+* Moved widget styles to human-readable assets/css/pickypal-widget.css.
+* Documented uncompiled JS/CSS source locations in readme.
+
+= 1.1.4 =
+* Plugin Check fixes: esc_html__ in wp_die, wp_parse_url via pickypal_get_shop_host(), removed load_plugin_textdomain(), shortened readme short description.
+
+= 1.1.3 =
+* Moved admin connect/disconnect JavaScript from PHP heredoc to assets/js/pickypal-admin.js (WordPress.org Plugin Check compliance).
+
+= 1.1.2 =
+* Fixed Plugin URI and Author URI in plugin header (must be different per WordPress.org requirements).
+
+= 1.1.1 =
+* Fixed storefront "Powered by PickyPal" link to respect the opt-in Display Settings checkbox (hidden by default).
+* Replaced development backend URL with production API hostname (api.pickypal.com).
+* Added load_plugin_textdomain() for translation support.
+* Cleaned uninstall.php: calls backend disconnect on uninstall and removes all plugin options/transients.
+* Removed legacy commented-out code from class-pickypal-ajax.php.
+* Standardised LICENSE file to GPLv2 or later.
+
+= 1.1.0 =
+* Updated minimum requirements: WordPress 6.9+, WooCommerce 8.0+, PHP 8.0+.
+* Standardised plugin license to GPL-2.0-or-later across all files.
+* Fixed REST proxy paths and Authorization headers for chatbot connectivity.
+* Bundled widget image assets locally in assets/images/.
+* Implemented backend disconnect call in uninstall.php.
+
+= 1.0.0 =
+* Initial release of PickyPal Connector for WooCommerce.
+* Store registration with the PickyPal backend.
+* Automatic and manual full product sync to PickyPal.
+* Frontend chatbot widget embedding and WooCommerce Store API cart integration.
+* HPOS compatibility declaration.

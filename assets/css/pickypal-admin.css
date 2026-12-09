@@ -1,0 +1,393 @@
+/**
+ * PickyPal admin settings — WooCommerce → PickyPal
+ *
+ * @package Pickypal_Connector
+ */
+
+/* AI disclosure */
+.pickypal-ai-disclosure {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid #dba617;
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 16px 0 0;
+  max-width: 620px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.pickypal-ai-disclosure__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pickypal-ai-disclosure__icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #dba617;
+  margin-top: 1px;
+}
+
+.pickypal-ai-disclosure__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1d2327;
+  line-height: 1.4;
+}
+
+.pickypal-ai-disclosure__intro {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.65;
+}
+
+.pickypal-ai-disclosure__note-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.pickypal-ai-disclosure__list {
+  margin: 0 0 16px;
+  padding: 14px 18px 14px 32px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  list-style: disc;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.75;
+}
+
+.pickypal-ai-disclosure__list li {
+  margin-bottom: 6px;
+}
+
+.pickypal-ai-disclosure__list li:last-child {
+  margin-bottom: 0;
+}
+
+.pickypal-ai-disclosure__legal {
+  margin: 0;
+  font-size: 12px;
+  color: #555;
+  line-height: 1.65;
+}
+
+/* Connection panel */
+.pickypal-panel {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 24px 28px;
+  max-width: 620px;
+  margin-top: 16px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.pickypal-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pickypal-panel__title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.pickypal-status--connected {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #3a7d44;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.pickypal-status--connected .dashicons {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.pickypal-status--disconnected {
+  color: #888;
+  font-size: 13px;
+}
+
+.pickypal-panel__meta {
+  margin: 0 0 18px;
+  color: #555;
+  font-size: 13px;
+}
+
+.pickypal-panel__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pickypal-panel__actions .dashicons-external {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  margin-left: 2px;
+}
+
+.pickypal-btn-disconnect {
+  color: #b32d2e;
+  border-color: #b32d2e;
+}
+
+.pickypal-panel__copy {
+  margin: 0 0 14px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pickypal-panel__legal {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: #555;
+}
+
+/* Sync status */
+.pickypal-section {
+  max-width: 620px;
+  margin-top: 20px;
+}
+
+.pickypal-section__heading {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.pickypal-sync-notice {
+  margin: 0 0 10px;
+}
+
+.pickypal-sync-ok .dashicons {
+  color: #46b450;
+  font-size: 15px;
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+
+/* Display settings */
+.pickypal-display-panel {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 20px 28px;
+  max-width: 620px;
+  margin-top: 20px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.pickypal-display-panel__heading {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin: 0 0 14px;
+}
+
+.pickypal-display-panel__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #1d2327;
+  cursor: pointer;
+}
+
+.pickypal-display-panel__help {
+  margin: 8px 0 14px 22px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Modals */
+.pickypal-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+}
+
+.pickypal-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.pickypal-modal__box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px 36px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.pickypal-modal__title {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.pickypal-modal__copy {
+  margin: 0 0 14px;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pickypal-modal__list {
+  margin: 0 0 18px 0;
+  padding: 14px 18px;
+  background: #f8f8f8;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  list-style: disc;
+  list-style-position: inside;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.9;
+}
+
+.pickypal-modal__privacy {
+  margin: 0 0 24px;
+  color: #666;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pickypal-modal__error {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: #fdf0ef;
+  border: 1px solid #f5c6c6;
+  border-radius: 4px;
+  color: #b32d2e;
+  font-size: 13px;
+}
+
+.pickypal-modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Disconnect modal specifics */
+.pickypal-disconnect-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #b32d2e;
+}
+
+.pickypal-disconnect-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pickypal-disconnect-title-row .dashicons {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  color: #b32d2e;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.pickypal-disconnect-title-row h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1d2327;
+  line-height: 1.35;
+}
+
+.pickypal-disconnect-copy {
+  margin: 0 0 16px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.pickypal-disconnect-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1d2327;
+}
+
+.pickypal-disconnect-list {
+  margin: 0 0 16px;
+  padding: 14px 18px 14px 32px;
+  background: #fdf0ef;
+  border: 1px solid #f5c6c6;
+  border-radius: 4px;
+  list-style: disc;
+  font-size: 13px;
+  color: #5c2a2a;
+  line-height: 1.75;
+}
+
+.pickypal-disconnect-list li {
+  margin-bottom: 6px;
+}
+
+.pickypal-disconnect-list li:last-child {
+  margin-bottom: 0;
+}
+
+.pickypal-disconnect-note {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: #f6f7f7;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.pickypal-disconnect-note p {
+  margin: 0 0 8px;
+  color: #444;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.pickypal-disconnect-note p:last-child {
+  margin: 0;
+  color: #555;
+}
+
+.pickypal-btn-danger {
+  color: #fff;
+  background: #b32d2e;
+  border-color: #b32d2e;
+}

@@ -1,0 +1,12 @@
+/**
+ * PickyPal frontend container styles (source).
+ *
+ * @package Pickypal_Connector
+ */
+
+#pickypal-chatbot-container {
+	position: fixed;
+	bottom: 20px;
+	right: 20px;
+	z-index: 9999;
+}
